@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Attendance Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><i><b>Institution Smart Attendance</b></i></h1>
+</header>
+<main>
+
+  <!-- Role Selection Page -->
+  <section id="role-section">
+    <h2><b>Select Role</b></h2>
+    <p class="small">
+       Select option below
+    </p>
+     <div class="role-btns">
+      <button class="teacher-btn" id="teacherBtn">Teacher</button>
+      <button class="student-btn" id="studentBtn">Student</button>
+    </div>
+    <div id="ipMessage" class="error"></div>
+  </section>
+
+  <!-- Teacher Page -->
+  <section id="teacher-section" class="hidden">
+    <h2>Teacher Panel</h2>
+    <form id="teacherForm">
+       <label for="tName">Teacher Name</label>
+          <input type="text" id="tName" required>
+    
+            <label for="tSubject">Subject</label>
+            <input type="text" id="tSubject" required>
+    
+          <label for="tPeriod">Period (e.g. 1, 2, 3)</label>
+       <input type="text" id="tPeriod" required>
+
+      <button type="submit" class="submit-btn">Generate Link</button>
+    </form>
+
+    <div id="teacherResult" class="info hidden">
+      <p><strong>Generated Link (share with students):</strong></p>
+      <p id="linkIdText"></p>
+      <p class="small">
+        In a real system this would be a complete URL, stored on the server with your location and time data.
+      </p>
+    </div>
+
+    <div class="info small">
+      When you click “Generate Link”, your current location will be captured so students must be within 10 meters.
+    </div>
+    <div id="teacherMessage" class="error"></div>  <!-- Added for error/status messages -->
+  </section>
+
+  <!-- Student Page -->
+  <section id="student-section" class="hidden">
+    <h2>Student Panel</h2>
+
+    <div id="studentPreCheck" class="info">
+      <p>Step 1: Allow location access when the browser asks.</p>
+      <p>Step 2: You must be within 10 meters of the teacher and finish this form within 20 minutes.</p>
+      <button id="startStudent" class="submit-btn">Start Attendance</button>
+      <div id="geoStatus" class="small"></div>
+    </div>
+
+    <div id="studentFormWrapper" class="hidden">
+      <div class="timer">Time left: <span id="timeLeft">20:00</span></div>
+
+      <form id="studentForm">
+        <label for="sName">Student Name</label>
+        <input type="text" id="sName" required>
+
+            <label for="sEnroll">Enrollment Number</label>
+            <input type="text" id="sEnroll" required>
+    
+                <label for="sEmail">Institutional Email</label>
+                  <input type="email" id="sEmail" required placeholder="yourname@institute.edu">
+          
+                    <label for="attendanceType">Attendance Type</label>
+                       <select id="attendanceType" required>
+                          <option value="">Select</option>
+                            <option value="present">Present</option>
+                          <option value="late">Late</option>
+                       </select>
+            
+                    <label>
+                  <input type="checkbox" id="bioCheck" required>
+              I confirm biometric authentication is done on the device.
+             </label>
+
+            <label for="teacherLinkInput">Paste Teacher Link</label>
+         <input type="text" id="teacherLinkInput" required placeholder="Paste link shared by teacher">
+
+        <button type="submit" class="submit-btn">Mark Present</button>
+      </form>
+      <div id="studentMessage" class="error"></div>
+      <div id="studentSuccess" class="success"></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
